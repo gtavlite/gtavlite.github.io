@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Static Notes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">Static Notes</a>
+    <nav class="menu"><a href="index.html">Home</a><a href="notes/index.html">Notes</a><a href="about.html" class="on">About</a></nav>
+    <button id="theme" class="toggle" type="button" aria-label="Toggle theme">Theme</button>
+  </header>
+
+  <main class="wrap">
+    <article class="post">
+      <h1>About</h1>
+      <p>Static Notes is a small collection of short pages about everyday things: looking after plants, baking bread, making tea, walking more and keeping a desk usable.</p>
+      <p>It is also a small exercise in keeping a website simple. There is no framework and no build step. Each page is a hand-written HTML file that shares one stylesheet and one script.</p>
+      <h2>How it is put together</h2>
+      <ul>
+        <li><code>index.html</code>, <code>about.html</code> and the files in <code>notes/</code> are the pages.</li>
+        <li><code>css/style.css</code> holds the layout and the light and dark colours.</li>
+        <li><code>js/main.js</code> handles the theme switch, the note filter, the search box and the reading time.</li>
+      </ul>
+      <h2>Using it</h2>
+      <p>Open any HTML file in a browser. To change the colours, edit the variables at the top of the stylesheet. To add a note, copy one of the files in <code>notes/</code>, change the text, and add a card for it to <code>notes/index.html</code>.</p>
+    </article>
+
+  </main>
+
+  <footer class="foot">
+    <span>Static Notes · plain HTML, CSS and JavaScript</span>
+    <span id="today"></span>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

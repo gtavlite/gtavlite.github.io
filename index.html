@@ -3,38 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Static Notes</title>
+  <title>Home · Static Notes</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="top">
-    <span class="brand">Static Notes</span>
+    <a class="brand" href="index.html">Static Notes</a>
+    <nav class="menu"><a href="index.html" class="on">Home</a><a href="notes/index.html">Notes</a><a href="about.html">About</a></nav>
     <button id="theme" class="toggle" type="button" aria-label="Toggle theme">Theme</button>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <h1>Small pages, kept simple</h1>
-      <p>A tiny collection of plain HTML, CSS and JavaScript. Nothing to install, nothing to build.</p>
+      <h1>Small notes on ordinary things</h1>
+      <p>Plants, bread, tea, walks and tidy desks. Short pages, written plainly, with nothing to install and nothing to build.</p>
+      <a class="button" href="notes/index.html">Read the notes</a>
     </section>
 
+    <h2 class="section">Latest</h2>
     <section class="grid">
-      <article class="card">
-        <h2>Layout</h2>
-        <p>One column on phones, a grid on wider screens. The cards reflow on their own.</p>
+      <article class="card" data-tag="Home">
+        <span class="tag">Home</span>
+        <h2><a href="notes/desk.html">A Ten-Minute Desk Reset</a></h2>
+        <p>A cluttered desk is rarely a big problem, just a lot of small ones stacked together: a mug, three pens, an envelope, a cable that belongs to something else.</p>
+        <time datetime="2026-09-03">2026-09-03</time>
       </article>
-      <article class="card">
-        <h2>Colors</h2>
-        <p>A light and a dark palette, switched with a single class on the root element.</p>
+      <article class="card" data-tag="Habits">
+        <span class="tag">Habits</span>
+        <h2><a href="notes/notebooks.html">Why a Paper Notebook Still Earns Its Place</a></h2>
+        <p>Notes apps are fast and searchable, but a paper notebook has one advantage that is hard to copy: nothing else happens on it. There are no notifications and no tabs, only the page.</p>
+        <time datetime="2026-07-21">2026-07-21</time>
       </article>
-      <article class="card">
-        <h2>Script</h2>
-        <p>A few lines of JavaScript remember the theme you picked and show today's date.</p>
+      <article class="card" data-tag="Habits">
+        <span class="tag">Habits</span>
+        <h2><a href="notes/walking.html">Short Walks That Actually Happen</a></h2>
+        <p>Long walks are lovely, but they are also the first thing to get cancelled when a day gets busy. A short walk that happens every day does more than a long one that happens once a month.</p>
+        <time datetime="2026-06-08">2026-06-08</time>
       </article>
     </section>
+
+    <h2 class="section">Why plain pages</h2>
+    <section class="prose">
+      <p>Every page here is a single HTML file with one stylesheet and one small script. They load quickly, print cleanly and still work with JavaScript turned off. The theme button is the only thing that needs a script, and the page reads fine without it.</p>
+      <p>The layout is one column on phones and a grid on wider screens. Colours come from a handful of CSS variables, so the dark theme is just a different set of values on the same names.</p>
+    </section>
+
   </main>
 
   <footer class="foot">
+    <span>Static Notes · plain HTML, CSS and JavaScript</span>
     <span id="today"></span>
   </footer>
 
