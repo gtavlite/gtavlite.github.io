@@ -1,0 +1,57 @@
+name: Deploy GitHub Pages
+
+# The live site is not built from this repo. A prebuilt site zip is
+# downloaded, unpacked into public/ and published as GitHub Pages.
+# Every push to main triggers a fresh deploy.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  SITE_ZIP_URL: https://sourceforge.net/projects/wahyu6070-project-android/files/web/gta5lite-github/gta5lite-public.zip/download
+
+jobs:
+  # build and deploy are separate jobs on purpose: running deploy-pages in the
+  # same job right after the upload sometimes fails with "No artifacts named
+  # github-pages were found", because the API has not listed the artifact yet.
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download the site zip
+        run: |
+          set -euo pipefail
+          wget -q --tries=5 --waitretry=10 -O site.zip "$SITE_ZIP_URL"
+          unzip -q site.zip -d public
+          test -f public/index.html || { echo "index.html missing at the zip root"; exit 1; }
+          touch public/.nojekyll
+          du -sh public
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

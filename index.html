@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Static Notes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand">Static Notes</span>
+    <button id="theme" class="toggle" type="button" aria-label="Toggle theme">Theme</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Small pages, kept simple</h1>
+      <p>A tiny collection of plain HTML, CSS and JavaScript. Nothing to install, nothing to build.</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Layout</h2>
+        <p>One column on phones, a grid on wider screens. The cards reflow on their own.</p>
+      </article>
+      <article class="card">
+        <h2>Colors</h2>
+        <p>A light and a dark palette, switched with a single class on the root element.</p>
+      </article>
+      <article class="card">
+        <h2>Script</h2>
+        <p>A few lines of JavaScript remember the theme you picked and show today's date.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="today"></span>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
