@@ -1,0 +1,76 @@
+name: Deploy GitHub Pages
+
+# The live site is not built from this repo. The newest prebuilt site
+# archive is fetched with a read-only token and published as GitHub Pages.
+# Every push to main triggers a fresh deploy.
+#
+# Required repository secrets:
+#   SRC_REPO   owner/name of the repository that produces the archive
+#   SRC_TOKEN  fine-grained token with read-only Actions access to it
+#
+# Logs of this repo are public. Never echo the secrets, API URLs or the
+# event payload, and never add set -x or a pull_request trigger.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  # build and deploy are separate jobs on purpose: running deploy-pages in the
+  # same job right after the upload sometimes fails with "No artifacts named
+  # github-pages were found", because the API has not listed the artifact yet.
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Fetch the site archive
+        env:
+          SRC_REPO: ${{ secrets.SRC_REPO }}
+          SRC_TOKEN: ${{ secrets.SRC_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SRC_REPO" ] || [ -z "$SRC_TOKEN" ]; then
+            echo "::error::Repository secrets are not set"; exit 1
+          fi
+          echo "::add-mask::${SRC_REPO%%/*}"
+          echo "::add-mask::${SRC_REPO#*/}"
+          hdr=(-H "Authorization: Bearer ${SRC_TOKEN}" -H "Accept: application/vnd.github+json")
+          list=$(curl -fsS "${hdr[@]}" "https://api.github.com/repos/${SRC_REPO}/actions/artifacts?name=site&per_page=20" 2>/dev/null) \
+            || { echo "::error::Could not list artifacts"; exit 1; }
+          id=$(jq -r '[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == "main")][0].id // empty' <<<"$list")
+          [ -n "$id" ] || { echo "::error::No site archive found"; exit 1; }
+          curl -fsSL "${hdr[@]}" -o artifact.zip "https://api.github.com/repos/${SRC_REPO}/actions/artifacts/${id}/zip" 2>/dev/null \
+            || { echo "::error::Download failed"; exit 1; }
+          unzip -q artifact.zip -d artifact
+          unzip -q artifact/gta5lite-public.zip -d public
+          rm -rf artifact artifact.zip
+          test -f public/index.html || { echo "::error::index.html missing at the archive root"; exit 1; }
+          du -sh public
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

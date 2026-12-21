@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes · Static Notes</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Static Notes</a>
+    <nav class="menu"><a href="../index.html">Home</a><a href="../notes/index.html" class="on">Notes</a><a href="../about.html">About</a></nav>
+    <button id="theme" class="toggle" type="button" aria-label="Toggle theme">Theme</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Notes</h1>
+      <p>6 short notes. Filter by topic or type to search.</p>
+    </section>
+
+    <div class="tools">
+      <input id="search" class="search" type="search" placeholder="Search notes" aria-label="Search notes">
+      <div class="chips"><button class="chip on" data-filter="all" type="button">All</button><button class="chip" data-filter="Habits" type="button">Habits</button><button class="chip" data-filter="Home" type="button">Home</button><button class="chip" data-filter="Kitchen" type="button">Kitchen</button></div>
+    </div>
+
+    <section class="grid" id="list">
+      <article class="card" data-tag="Home">
+        <span class="tag">Home</span>
+        <h2><a href="desk.html">A Ten-Minute Desk Reset</a></h2>
+        <p>A cluttered desk is rarely a big problem, just a lot of small ones stacked together: a mug, three pens, an envelope, a cable that belongs to something else.</p>
+        <time datetime="2026-09-03">2026-09-03</time>
+      </article>
+      <article class="card" data-tag="Habits">
+        <span class="tag">Habits</span>
+        <h2><a href="notebooks.html">Why a Paper Notebook Still Earns Its Place</a></h2>
+        <p>Notes apps are fast and searchable, but a paper notebook has one advantage that is hard to copy: nothing else happens on it. There are no notifications and no tabs, only the page.</p>
+        <time datetime="2026-07-21">2026-07-21</time>
+      </article>
+      <article class="card" data-tag="Habits">
+        <span class="tag">Habits</span>
+        <h2><a href="walking.html">Short Walks That Actually Happen</a></h2>
+        <p>Long walks are lovely, but they are also the first thing to get cancelled when a day gets busy. A short walk that happens every day does more than a long one that happens once a month.</p>
+        <time datetime="2026-06-08">2026-06-08</time>
+      </article>
+      <article class="card" data-tag="Kitchen">
+        <span class="tag">Kitchen</span>
+        <h2><a href="tea.html">Brewing Green Tea Without the Bitterness</a></h2>
+        <p>Bitter green tea is almost always a temperature problem. Boiling water scalds the leaves and pulls out tannins fast. Most green teas taste best somewhere between 70 and 80 °C.</p>
+        <time datetime="2026-05-19">2026-05-19</time>
+      </article>
+      <article class="card" data-tag="Kitchen">
+        <span class="tag">Kitchen</span>
+        <h2><a href="sourdough.html">A Slow Sourdough Loaf for Busy Weeks</a></h2>
+        <p>Sourdough has a reputation for being fussy, but a cold, slow schedule makes it easier rather than harder. The fridge does most of the waiting for you.</p>
+        <time datetime="2026-04-02">2026-04-02</time>
+      </article>
+      <article class="card" data-tag="Home">
+        <span class="tag">Home</span>
+        <h2><a href="houseplants.html">Keeping Houseplants Alive in a Dim Flat</a></h2>
+        <p>Most houseplants that die indoors die from too much water, not too little. Roots sitting in wet soil run out of air, and by the time the leaves droop the damage is already below the surface.</p>
+        <time datetime="2026-03-14">2026-03-14</time>
+      </article>
+    </section>
+    <p class="empty" id="empty" hidden>No notes match that search.</p>
+
+  </main>
+
+  <footer class="foot">
+    <span>Static Notes · plain HTML, CSS and JavaScript</span>
+    <span id="today"></span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
